@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finishing connection…</title>
+  <script>
+    // OAuth redirect lands here (HTTPS, satisfies Intuit's production rules).
+    // Immediately forward the ?code=…&realmId=…&state=… to the local
+    // authorize.py server listening on http://localhost:8000/callback.
+    var qs = window.location.search || "";
+    var target = "http://localhost:8000/callback" + qs;
+    window.location.replace(target);
+  </script>
+  <style>
+    body{font-family:-apple-system,system-ui,sans-serif;max-width:600px;
+         margin:10vh auto;padding:0 1.2rem;color:#1d1d1f;line-height:1.6}
+    a{color:#0a66c2}
+  </style>
+</head>
+<body>
+  <h2>Finishing connection…</h2>
+  <p>This should redirect automatically. If it doesn't, make sure
+     <code>python3 authorize.py</code> is running in your terminal, then
+     <a id="manual" href="#">click here to continue</a>.</p>
+  <script>
+    document.getElementById("manual").href =
+      "http://localhost:8000/callback" + (window.location.search || "");
+  </script>
+</body>
+</html>
